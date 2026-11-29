@@ -231,9 +231,10 @@ function playOpeningMusic() {
   });
 }
 
-fetch('tu-hain-toh.mp3', { method: 'HEAD' }).then(response => {
+const musicSource = 'tu-hain-toh.mp3?v=audio-lyrical';
+fetch(musicSource, { method: 'HEAD' }).then(response => {
   if (!response.ok) return;
-  openingMusic.src = 'tu-hain-toh.mp3';
+  openingMusic.src = musicSource;
   openingMusic.preload = 'auto';
   musicReady = true;
   for (const button of musicToggles) button.hidden = false;

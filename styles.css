@@ -115,3 +115,4 @@ body.has-opening .opening-gate.is-opening{opacity:0;transform:translateY(-18px);
 .signature-role{margin-top:13px}
 .signature .signature-name{font-size:2.15rem;line-height:1.15}
 .family-parents{display:block;font-family:"Cormorant Garamond",serif;font-size:1.75rem;line-height:1.1;font-style:italic;color:var(--rose-dark)}
+.baby-crop{width:100%;height:100%;object-fit:cover;object-position:center 41%;background:none}

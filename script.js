@@ -231,7 +231,7 @@ function playOpeningMusic() {
   });
 }
 
-const musicSource = 'tu-hain-toh.mp3?v=audio-lyrical';
+const musicSource = 'tu-hain-toh.mp3?v=from-32s';
 fetch(musicSource, { method: 'HEAD' }).then(response => {
   if (!response.ok) return;
   openingMusic.src = musicSource;

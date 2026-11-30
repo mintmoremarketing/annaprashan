@@ -205,48 +205,20 @@ const openingProgress = document.getElementById('openingProgress');
 const openingSkip = document.getElementById('openingSkip');
 const replayOpening = document.getElementById('replayOpening');
 const openingMusic = document.getElementById('openingMusic');
-const musicToggles = document.querySelectorAll('[data-music-toggle]');
 const pageRegions = document.querySelectorAll('.skip-link, .site-header, main, .site-footer');
-let musicEnabled = true;
-let musicReady = false;
 let stirring = false;
 let lastStirAngle = null;
 let totalStir = 0;
 let visualStir = 0;
 let gateOpening = false;
 
-function updateMusicToggles() {
-  for (const button of musicToggles) {
-    button.setAttribute('aria-pressed', String(musicEnabled));
-    button.querySelector('.music-label').textContent = musicEnabled ? 'Music on' : 'Music off';
-  }
-}
-
 function playOpeningMusic() {
-  if (!musicReady || !musicEnabled || !openingMusic.paused) return;
-  openingMusic.volume = .42;
-  openingMusic.play().catch(() => {
-    musicEnabled = false;
-    updateMusicToggles();
-  });
+  if (!openingMusic.paused) return;
+  openingMusic.volume = 1;
+  openingMusic.play().catch(() => {});
 }
-
-const musicSource = 'tu-hain-toh.mp3?v=from-32s';
-fetch(musicSource, { method: 'HEAD' }).then(response => {
-  if (!response.ok) return;
-  openingMusic.src = musicSource;
-  openingMusic.preload = 'auto';
-  musicReady = true;
-  for (const button of musicToggles) button.hidden = false;
-  openingMusic.load();
-}).catch(() => {});
-
-for (const button of musicToggles) button.addEventListener('click', () => {
-  musicEnabled = !musicEnabled;
-  updateMusicToggles();
-  if (musicEnabled) playOpeningMusic();
-  else openingMusic.pause();
-});
+openingMusic.volume = 1;
+playOpeningMusic();
 
 function setPageInert(value) {
   for (const region of pageRegions) region.inert = value;

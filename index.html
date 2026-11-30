@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js?v=from-32s" defer></script>
+  <script src="script.js?v=full-volume" defer></script>
 </head>
 <body class="has-opening">
   <a class="skip-link" href="#invitation">Skip to invitation</a>
@@ -33,7 +33,6 @@
       <p class="opening-bengali" lang="bn">মুখে ভাত · অন্নপ্রাশন</p>
       <h2 id="openingTitle">A little stir.<br><em>A lovely beginning.</em></h2>
       <p class="opening-copy">Stir the kheer in a circle to open Smriti’s invitation.</p>
-      <button class="music-toggle opening-music-toggle" type="button" data-music-toggle aria-pressed="true" hidden><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Music on</span></button>
       <div class="stir-scene" id="stirScene">
         <svg class="stir-plate" viewBox="0 0 320 320" fill="none" aria-hidden="true">
           <circle cx="160" cy="160" r="143" fill="#c69b5e"/>
@@ -53,7 +52,7 @@
       <button class="opening-skip" id="openingSkip" type="button">Open invitation instead <span aria-hidden="true">↗</span></button>
     </div>
   </div>
-  <audio id="openingMusic" preload="none" loop></audio>
+  <audio id="openingMusic" src="tu-hain-toh.mp3?v=from-32s" preload="auto" autoplay loop></audio>
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Smriti's invitation, back to top">S<span class="wordmark-dot">.</span></a>
     <nav aria-label="Main navigation">
@@ -61,7 +60,7 @@
       <a href="#the-day">The day</a>
       <a href="#venue">Venue</a>
     </nav>
-    <div class="header-right"><span class="header-date">26 December 2026</span><button class="music-toggle header-music-toggle" type="button" data-music-toggle aria-pressed="true" hidden><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Music on</span></button></div>
+    <span class="header-date">26 December 2026</span>
   </header>
 
   <main id="top">

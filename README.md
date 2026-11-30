@@ -6,6 +6,6 @@ The hero uses Smriti's supplied photograph in `smriti-photo.png`, and `share-ban
 
 Guests can circle the spoon around the kheer bowl to open the invitation, or use the visible skip button. Arrow keys and Enter work with the opening bowl, and the footer can replay it. The hero responds to scrolling and has gently falling leaves; the date has a scratch reveal; and opening the blessing card releases petals and leaves. Reduced-motion preferences are respected.
 
-The opening plays the family's supplied `Tu Hain Toh` recording, trimmed to begin at 0:32 of the original file, when a guest first stirs or opens the invitation. The trimmed audio loops from that point. A music toggle remains in the header. No video is embedded. Browsers require a guest interaction before audio can play.
+The opening plays the family's supplied `Tu Hain Toh` recording, trimmed to begin at 0:32 of the original file, at full volume. The trimmed audio loops from that point. Playback starts on page load when the browser permits autoplay; otherwise it starts when a guest first stirs or opens the invitation. No video or music toggle is shown.
 
 The card did not specify a ceremony time, so the site does not show one. RSVP was removed at the user's request.

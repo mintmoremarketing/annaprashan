@@ -38,13 +38,16 @@ function paintCover() {
   context.font = `400 ${Math.min(bounds.width * 0.095, 39)}px "Cormorant Garamond", Georgia, serif`;
   context.fillText('A date to celebrate', centerX, centerY - 13);
   context.font = '600 10px "DM Sans", sans-serif';
-  context.fillText('SWIPE TO REVEAL', centerX, centerY + 24);
+  context.fillText('SWIPE SIDEWAYS', centerX, centerY + 24);
+  card.classList.add('cover-ready');
 }
 
 function reveal() {
   if (revealed) return;
   revealed = true;
   card.classList.add('is-revealed');
+  card.querySelector('.scratch-reveal').removeAttribute('aria-hidden');
+  document.querySelectorAll('.date-after-reveal').forEach(element => { element.hidden = false; });
   revealButton.textContent = 'Date revealed';
   revealButton.disabled = true;
   bloomPetals();
@@ -112,7 +115,8 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 revealButton.addEventListener('click', reveal);
 window.addEventListener('resize', paintCover);
-document.fonts.ready.then(paintCover);
+paintCover();
+document.fonts.ready.then(() => { if (!strokes) paintCover(); });
 
 const blessingButton = document.getElementById('blessingButton');
 const blessingText = document.getElementById('blessingText');

@@ -213,12 +213,22 @@ let visualStir = 0;
 let gateOpening = false;
 
 function playOpeningMusic() {
-  if (!openingMusic.paused) return;
   openingMusic.volume = 1;
-  openingMusic.play().catch(() => {});
+  // A previous autoplay request may still be pending, so always retry in a gesture.
+  openingMusic.play().catch(() => {
+    // Browsers that block sound without a gesture get another attempt on the next one.
+  });
 }
 openingMusic.volume = 1;
 playOpeningMusic();
+// Capture the first interaction anywhere, including a tap before the stirring begins.
+document.addEventListener('pointerdown', playOpeningMusic, { capture: true });
+document.addEventListener('keydown', playOpeningMusic, { capture: true });
+document.addEventListener('touchstart', playOpeningMusic, { capture: true });
+window.addEventListener('pageshow', playOpeningMusic);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) playOpeningMusic();
+});
 
 function setPageInert(value) {
   for (const region of pageRegions) region.inert = value;

@@ -2,7 +2,7 @@
 
 A static invitation website for 26 December 2026. Open `index.html` directly, or run `python -m http.server 4173` in this folder and visit `http://localhost:4173/`.
 
-The hero uses Smriti's supplied photograph in `smriti-photo-rose.jpg`, and `share-banner-rose.png` uses it for link previews. The original card artwork remains in `invitation-card.png`. The site requires no build step. Google Fonts needs an internet connection; local fallback fonts are provided.
+The hero uses Smriti's supplied photograph in `smriti-photo-rose.jpg`. WhatsApp and other link previews use `share-banner-whatsapp.jpg`, an optimized copy under 600 KB hosted on the same site. The original card artwork remains in `invitation-card.png`. The site requires no build step. Google Fonts needs an internet connection; local fallback fonts are provided.
 
 Guests can circle the spoon around the kheer bowl to open the invitation, or use the visible skip button. Arrow keys and Enter work with the opening bowl, and the footer can replay it. The hero responds to scrolling and has gently falling leaves; the date has a scratch reveal; and opening the blessing card releases petals and leaves. Reduced-motion preferences are respected.
 
